@@ -1,0 +1,78 @@
+name: edu_nexus_pro
+description: Multi-tenant educational center management system with AI and Glassmorphism UI.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # --- FIREBASE & CLOUD (Backend) ---
+  firebase_core: ^2.24.2
+  firebase_auth: ^4.16.0       # Login (SMS, Google)
+  cloud_firestore: ^4.14.0     # Database (NoSQL)
+  firebase_storage: ^11.6.0    # Rasm yuklash (Logo, User avatar)
+  cloud_functions: ^4.6.0      # AI Test generatsiya qilish uchun
+  firebase_messaging: ^14.7.10 # Push Notifications (Yangi test haqida)
+
+  # --- STATE MANAGEMENT & ARCHITECTURE ---
+  # Buni tanlashingiz mumkin: flutter_bloc yoki flutter_riverpod.
+  # Men Bloc yozdim, chunki u enterprise loyihalar uchun standart.
+  flutter_bloc: ^8.1.3
+  equatable: ^2.0.5            # Ob'ektlarni solishtirish uchun
+  get_it: ^7.6.0               # Dependency Injection (Service Locator)
+  dartz: ^0.10.1               # Functional programming (Either<Left, Right>) xatolar uchun
+
+  # --- UTILITIES ---
+  intl: ^0.20.2                # Sana va vaqt formatlash
+  uuid: ^4.2.2                 # Unikal ID yaratish
+  shared_preferences: ^2.2.2   # Kichik ma'lumotlarni lokal saqlash
+  json_annotation: ^4.8.1      # JSON parsing
+
+  # --- SECURITY & ATTENDANCE (3-Bosqich) ---
+  encrypt: ^5.0.3              # AES shifrlash (QR kod ichidagi ma'lumot uchun)
+  geolocator: ^10.1.0          # GPS koordinatalar (Geo-fencing)
+  device_info_plus: ^9.1.1     # Device ID (Anti-cheat)
+  qr_flutter: ^4.1.0           # QR Kod generatsiya qilish (Teacher)
+  mobile_scanner: ^3.5.5       # QR Kod skanerlash (Student)
+  permission_handler: ^11.1.0  # Ruxsatlarni so'rash (Camera, Location)
+
+  # --- UI / UX (6-Bosqich) ---
+  google_fonts: ^6.1.0         # Inter / Poppins fontlari
+  flutter_svg: ^2.0.9          # SVG ikonkalar (Logo uchun sifatli)
+  glassmorphism: ^3.0.0        # Tayyor Glass effekt (yoki o'zimiz yozamiz)
+  cached_network_image: ^3.3.1 # Rasmlarni keshlas (Logo, Profile)
+  flutter_animate: ^4.5.0      # Chiroyli animatsiyalar uchun
+  top_snackbar_flutter: ^3.1.0 # Chiroyli notificationlar
+
+  # --- NAVIGATION ---
+  go_router: ^13.0.0           # Zamonaviy navigatsiya
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  build_runner: ^2.4.8         # Kod generatsiya uchun
+  json_serializable: ^6.7.1    # JSON model generator
+
+flutter:
+  uses-material-design: true
+
+  # Assetlarni papkadan ro'yxatdan o'tkazish
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/animations/
+
+  # Fontlarni sozlash (Agar GoogleFonts paketini ishlatmasangiz lokal yuklash uchun)
+  # fonts:
+  #   - family: Poppins
+  #     fonts:
+  #       - asset: assets/fonts/Poppins-Regular.ttf
+  #       - asset: assets/fonts/Poppins-Bold.ttf
+  #         weight: 700
